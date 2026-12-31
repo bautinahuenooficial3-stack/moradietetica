@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mora Dietética - Catálogo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f4f4f5; color: #18181b; padding-bottom: 100px; }
+    header { background: #166534; color: white; padding: 20px; text-align: center; }
+    .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+    .buscador { width: 100%; padding: 12px; border: 1px solid #d4d4d8; border-radius: 8px; margin-bottom: 20px; font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
+    .card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { font-size: 17px; margin-bottom: 5px; }
+    .precio { font-size: 18px; font-weight: bold; color: #166534; margin: 10px 0; }
+    .btn { background: #166534; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; }
+    .btn:hover { background: #14532d; }
+    
+    /* Carrito flotante */
+    .carrito-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #18181b; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .btn-ver { background: #22c55e; color: #052e16; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    
+    /* Modal del carrito */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; padding: 15px; }
+    .modal-content { background: white; width: 100%; max-width: 450px; border-radius: 12px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .item-carrito { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e4e4e7; padding: 10px 0; }
+    .qty-btn { background: #e4e4e7; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .total { font-size: 20px; font-weight: bold; text-align: right; margin: 15px 0; }
+    input, textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #d4d4d8; border-radius: 6px; }
+    .btn-wsp { background: #25D366; color: white; font-size: 16px; }
+    .cerrar { background: #ef4444; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mora Dietética</h1>
+    <p>Hacé tu pedido y enviánoslo por WhatsApp</p>
+  </header>
+
+  <div class="container">
+    <input type="text" id="buscador" class="buscador" placeholder="Buscar producto..." oninput="renderProductos()">
+    <div id="productos" class="grid"></div>
+  </div>
+
+  <div class="carrito-bar">
+    <div><span id="cant-total">0</span> productos | Total: $<span id="precio-total">0</span></div>
+    <button class="btn-ver" onclick="abrirCarrito()">Ver pedido</button>
+  </div>
+
+  <div id="modal-carrito" class="modal">
+    <div class="modal-content">
+      <h2>Tu pedido</h2>
+      <div id="lista-carrito"></div>
+      <div class="total">Total: $<span id="modal-total">0</span></div>
+      
+      <input type="text" id="nombre" placeholder="Tu nombre">
+      <textarea id="nota" rows="2" placeholder="Dirección o aclaración (opcional)"></textarea>
+      
+      <button class="btn btn-wsp" onclick="enviarWhatsApp()">Enviar pedido por WhatsApp</button>
+      <button class="btn cerrar" onclick="cerrarCarrito()">Seguir comprando</button>
+    </div>
+  </div>
+
+  <script>
+    // 👇 CAMBIÁ ESTE NÚMERO POR TU WHATSAPP (código de país + área + número, sin + ni espacios)
+    const WHATSAPP_NUMERO = "5493410000000";
+
+    // 👇 ACÁ AGREGÁS O EDITÁS TUS PRODUCTOS
+    const productos = [
+      { id: 1, nombre: "Almendras (250g)", precio: 4500 },
+      { id: 2, nombre: "Nueces mariposa (250g)", precio: 4800 },
+      { id: 3, nombre: "Avena instantánea (500g)", precio: 1800 },
+      { id: 4, nombre: "Mix frutos secos (500g)", precio: 6200 },
+      { id: 5, nombre: "Miel pura (500g)", precio: 3500 },
+      { id: 6, nombre: "Chía (250g)", precio: 2200 }
+    ];
+
+    let carrito = {};
+
+    function renderProductos() {
+      const filtro = document.getElementById("buscador").value.toLowerCase();
+      const contenedor = document.getElementById("productos");
+      contenedor.innerHTML = "";
+      productos
+        .filter(p => p.nombre.toLowerCase().includes(filtro))
+        .forEach(p => {
+          contenedor.innerHTML += `
+            <div class="card">
+              <h3>${p.nombre}</h3>
+              <div class="precio">$${p.precio.toLocaleString("es-AR")}</div>
+              <button class="btn" onclick="agregar(${p.id})">Agregar</button>
+            </div>
+          `;
+        });
+    }
+
+    function agregar(id) {
+      carrito[id] = (carrito[id] || 0) + 1;
+      actualizarBarra();
+    }
+
+    function cambiarCant(id, delta) {
+      carrito[id] = (carrito[id] || 0) + delta;
+      if (carrito[id] <= 0) delete carrito[id];
+      actualizarBarra();
+      renderCarrito();
+    }
+
+    function actualizarBarra() {
+      let cant = 0, total = 0;
+      for (const id in carrito) {
+        const prod = productos.find(p => p.id == id);
+        cant += carrito[id];
+        total += prod.precio * carrito[id];
+      }
+      document.getElementById("cant-total").innerText = cant;
+      document.getElementById("precio-total").innerText = total.toLocaleString("es-AR");
+      document.getElementById("modal-total").innerText = total.toLocaleString("es-AR");
+    }
+
+    function renderCarrito() {
+      const lista = document.getElementById("lista-carrito");
+      lista.innerHTML = "";
+      const ids = Object.keys(carrito);
+      if (ids.length === 0) {
+        lista.innerHTML = "<p>El carrito está vacío.</p>";
+        return;
+      }
+      ids.forEach(id => {
+        const prod = productos.find(p => p.id == id);
+        const qty = carrito[id];
+        lista.innerHTML += `
+          <div class="item-carrito">
+            <div>
+              <strong>${prod.nombre}</strong><br>
+              $${(prod.precio * qty).toLocaleString("es-AR")}
+            </div>
+            <div>
+              <button class="qty-btn" onclick="cambiarCant(${id}, -1)">-</button>
+              <span style="margin:0 8px;">${qty}</span>
+              <button class="qty-btn" onclick="cambiarCant(${id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function abrirCarrito() {
+      renderCarrito();
+      document.getElementById("modal-carrito").style.display = "flex";
+    }
+
+    function cerrarCarrito() {
+      document.getElementById("modal-carrito").style.display = "none";
+    }
+
+    function enviarWhatsApp() {
+      const ids = Object.keys(carrito);
+      if (ids.length === 0) return alert("Agregá al menos un producto.");
+      const nombre = document.getElementById("nombre").value || "Cliente";
+      const nota = document.getElementById("nota").value;
+
+      let mensaje = `Hola! Soy ${nombre}, quiero hacer este pedido:\n\n`;
+      let total = 0;
+      ids.forEach(id => {
+        const prod = productos.find(p => p.id == id);
+        const sub = prod.precio * carrito[id];
+        total += sub;
+        mensaje += `• ${carrito[id]}x ${prod.nombre} - $${sub.toLocaleString("es-AR")}\n`;
+      });
+      mensaje += `\n*Total: $${total.toLocaleString("es-AR")}*`;
+      if (nota) mensaje += `\nNota: ${nota}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    }
+
+    renderProductos();
+  </script>
+</body>
+</html>
