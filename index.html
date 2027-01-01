@@ -43,7 +43,7 @@
       to { transform: translateX(-50%); }
     }
 
-    header {IMG-20261231-WA0005.jpg
+    header {
       position: sticky;
       top: 0;
       z-index: 30;
@@ -68,15 +68,20 @@
       color: var(--ink);
     }
     .brand-mark {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 999px;
       border: 1px solid var(--border);
+      overflow: hidden;
+      background: #fff;
       display: grid;
       place-items: center;
       font-family: Georgia, serif;
-      font-size: 18px;
-      background: var(--surface);
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
     .brand-name {
       font-family: Georgia, serif;
@@ -109,32 +114,32 @@
     }
 
     .hero {
-      background:
-        radial-gradient(circle at 20% 25%, rgba(255,255,255,0.22) 0 2px, transparent 3px),
-        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.22) 0 2px, transparent 3px),
-        linear-gradient(160deg, #d4bcad, #b99b89);
-      background-size: 120px 120px, 140px 140px, 100% 100%;
-      color: #fff;
+      background: linear-gradient(180deg, #fffdfb 0%, #f1e8df 100%);
+      color: var(--ink);
       text-align: center;
-      padding: 64px 20px;
+      padding: 40px 20px 48px;
+      border-bottom: 1px solid var(--border);
     }
-    .hero h1 {
-      font-family: Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(38px, 7vw, 68px);
-      line-height: 1.02;
-      text-shadow: 0 4px 24px rgba(59, 47, 42, 0.25);
+    .hero-logo {
+      width: min(260px, 74vw);
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      margin: 0 auto 14px;
+      display: block;
+      border-radius: 999px;
+      background: #fff;
+      padding: 12px;
+      box-shadow: 0 10px 30px rgba(59, 47, 42, 0.08);
     }
     .hero-sub {
-      margin-top: 12px;
       font-size: 15px;
-      color: #fdf8f4;
+      color: var(--muted);
     }
     .hero-cta {
       display: inline-block;
-      margin-top: 22px;
-      background: var(--bg);
-      color: var(--ink);
+      margin-top: 20px;
+      background: var(--accent);
+      color: #fff;
       text-decoration: none;
       padding: 11px 24px;
       border-radius: 999px;
@@ -223,14 +228,34 @@
     }
     .card-media {
       aspect-ratio: 4 / 3;
-      background: #eadfd6;
+      position: relative;
+      overflow: hidden;
       display: grid;
       place-items: center;
-      padding: 12px;
-      text-align: center;
-      font-family: Georgia, serif;
-      color: var(--accent);
-      font-size: 13px;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-media svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .cat-chip {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 253, 251, 0.88);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 47, 42, 0.12);
     }
     .card-body {
       padding: 13px;
@@ -289,15 +314,20 @@
       padding: 44px 20px;
     }
     .footer-logo {
-      width: 54px;
-      height: 54px;
+      width: 60px;
+      height: 60px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.45);
+      overflow: hidden;
+      background: #fff;
       display: grid;
       place-items: center;
       margin: 0 auto 12px;
-      font-family: Georgia, serif;
-      font-size: 24px;
+      padding: 4px;
+    }
+    .footer-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
     footer p { font-size: 14px; opacity: 0.92; margin: 6px 0; }
     footer a { color: #fff; text-decoration: none; }
@@ -424,7 +454,9 @@
   <header>
     <div class="header-inner">
       <a class="brand" href="#">
-        <div class="brand-mark">M</div>
+        <div class="brand-mark">
+          <img src="./portada.jpg" alt="Mora" onerror="this.remove();this.parentElement.textContent='M'" />
+        </div>
         <span class="brand-name">Mora Dietética</span>
       </a>
       <button class="pedido-btn" onclick="toggleDrawer(true)">
@@ -435,7 +467,7 @@
   </header>
 
   <section class="hero">
-    <h1>Mora<br />Dietética</h1>
+    <img class="hero-logo" src="./portada.jpg" alt="Mora Dietética - Alimentá tu bienestar" onerror="this.style.display='none'" />
     <p class="hero-sub">Alimentá tu bienestar · Elegí tus favoritos y pedilos por WhatsApp</p>
     <a class="hero-cta" href="#catalogo">✦ Ver catálogo</a>
   </section>
@@ -456,7 +488,9 @@
   </main>
 
   <footer>
-    <div class="footer-logo">M</div>
+    <div class="footer-logo">
+      <img src="./portada.jpg" alt="Mora Dietética" onerror="this.remove();this.parentElement.textContent='M'" />
+    </div>
     <p>Gracias por elegirnos</p>
     <p><a href="https://instagram.com/mora.dietetica" target="_blank" rel="noreferrer">@mora.dietetica</a></p>
     <p><a href="https://wa.me/5493416145156" target="_blank" rel="noreferrer">WhatsApp +54 9 341 614-5156</a></p>
@@ -488,6 +522,110 @@
     const WHATSAPP_NUMBER = "5493416145156";
     const STORAGE_KEY = "mora_dietetica_cart_v2";
 
+    // Ilustraciones genéricas SVG por categoría (se reemplazan solas si agregás img: "./foto.jpg" en un producto)
+    function genericIllustration(cat) {
+      const themes = {
+        "Frutos secos": {
+          bg1: "#efe2d3", bg2: "#e0c8ae", stroke: "#6e472b", fill: "#b07d52",
+          art: `<ellipse cx="132" cy="118" rx="22" ry="34" transform="rotate(-24 132 118)" fill="#b07d52" stroke="#6e472b" stroke-width="3"/>
+                <path d="M124 94c6 14 8 28 4 46M136 91c6 15 8 30 3 49" stroke="#6e472b" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <ellipse cx="176" cy="128" rx="20" ry="31" transform="rotate(20 176 128)" fill="#c99768" stroke="#6e472b" stroke-width="3"/>
+                <path d="M170 106c5 13 5 26 0 42" stroke="#6e472b" stroke-width="2" fill="none" stroke-linecap="round"/>`
+        },
+        "Mixes": {
+          bg1: "#f0e3d0", bg2: "#dec5a4", stroke: "#6b4c2e", fill: "#c28b4e",
+          art: `<path d="M96 116h108c-4 32-26 48-54 48s-50-16-54-48z" fill="#d9b489" stroke="#6b4c2e" stroke-width="3"/>
+                <circle cx="122" cy="108" r="12" fill="#b87a44" stroke="#6b4c2e" stroke-width="2.5"/>
+                <circle cx="150" cy="104" r="14" fill="#8f5d38" stroke="#6b4c2e" stroke-width="2.5"/>
+                <circle cx="178" cy="109" r="11" fill="#d49b54" stroke="#6b4c2e" stroke-width="2.5"/>`
+        },
+        "Cereales y avena": {
+          bg1: "#f3ead8", bg2: "#e4d2b0", stroke: "#755a2b", fill: "#cfa24c",
+          art: `<path d="M150 166V74" stroke="#755a2b" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="136" cy="96" rx="14" ry="7" transform="rotate(-35 136 96)" fill="#cfa24c" stroke="#755a2b" stroke-width="2.5"/>
+                <ellipse cx="164" cy="96" rx="14" ry="7" transform="rotate(35 164 96)" fill="#cfa24c" stroke="#755a2b" stroke-width="2.5"/>
+                <ellipse cx="136" cy="120" rx="14" ry="7" transform="rotate(-35 136 120)" fill="#cfa24c" stroke="#755a2b" stroke-width="2.5"/>
+                <ellipse cx="164" cy="120" rx="14" ry="7" transform="rotate(35 164 120)" fill="#cfa24c" stroke="#755a2b" stroke-width="2.5"/>`
+        },
+        "Arroz y legumbres": {
+          bg1: "#eee6d9", bg2: "#dcd0bc", stroke: "#5c4d3c", fill: "#b89f7d",
+          art: `<path d="M100 118h100c-5 30-24 44-50 44s-45-14-50-44z" fill="#cbb595" stroke="#5c4d3c" stroke-width="3"/>
+                <ellipse cx="130" cy="108" rx="9" ry="5" fill="#fffdf8" stroke="#5c4d3c" stroke-width="2"/>
+                <ellipse cx="152" cy="104" rx="9" ry="5" fill="#fffdf8" stroke="#5c4d3c" stroke-width="2"/>
+                <ellipse cx="172" cy="110" rx="9" ry="5" fill="#fffdf8" stroke="#5c4d3c" stroke-width="2"/>`
+        },
+        "Condimentos y aceites": {
+          bg1: "#f3e3d3", bg2: "#e3c5a8", stroke: "#7a4424", fill: "#c96f3b",
+          art: `<rect x="128" y="88" width="44" height="68" rx="12" fill="#e59a54" stroke="#7a4424" stroke-width="3"/>
+                <rect x="138" y="72" width="24" height="16" rx="4" fill="#8f5a38" stroke="#7a4424" stroke-width="2.5"/>
+                <circle cx="150" cy="124" r="11" fill="#fff3e4" stroke="#7a4424" stroke-width="2"/>`
+        },
+        "Dulces y snacks": {
+          bg1: "#f2e1dc", bg2: "#e2c4bc", stroke: "#693b32", fill: "#9e5849",
+          art: `<circle cx="150" cy="122" r="36" fill="#c98e63" stroke="#693b32" stroke-width="3"/>
+                <circle cx="138" cy="112" r="4" fill="#4f2a22"/>
+                <circle cx="160" cy="110" r="4.5" fill="#4f2a22"/>
+                <circle cx="148" cy="130" r="4" fill="#4f2a22"/>
+                <circle cx="164" cy="128" r="3.5" fill="#4f2a22"/>`
+        },
+        "Frutas desecadas": {
+          bg1: "#f4e4d2", bg2: "#e6c7a3", stroke: "#7c4b22", fill: "#d98a3c",
+          art: `<circle cx="150" cy="120" r="36" fill="#e69d45" stroke="#7c4b22" stroke-width="3"/>
+                <circle cx="150" cy="120" r="24" fill="#f7c479" stroke="#7c4b22" stroke-width="2"/>
+                <path d="M150 96v48M126 120h48M133 103l34 34M167 103l-34 34" stroke="#7c4b22" stroke-width="2"/>`
+        },
+        "Congelados": {
+          bg1: "#e3ecf2", bg2: "#c8d9e6", stroke: "#3b566e", fill: "#7fa4c2",
+          art: `<circle cx="136" cy="126" r="18" fill="#8b5a7c" stroke="#3b566e" stroke-width="2.5"/>
+                <circle cx="164" cy="124" r="18" fill="#b85c6f" stroke="#3b566e" stroke-width="2.5"/>
+                <path d="M150 76v24M139 88h22M142 80l16 16M158 80l-16 16" stroke="#3b566e" stroke-width="2.5" stroke-linecap="round"/>`
+        },
+        "Harinas": {
+          bg1: "#f2ece4", bg2: "#e2d7c8", stroke: "#5c4e3e", fill: "#cbbba6",
+          art: `<path d="M116 90h68l8 66H108l8-66z" fill="#fffaf2" stroke="#5c4e3e" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M116 90c10 8 22 8 34 0 12 8 24 8 34 0" stroke="#5c4e3e" stroke-width="2.5" fill="none"/>
+                <circle cx="150" cy="126" r="12" fill="#e2d7c8"/>`
+        },
+        "Hierbas y té": {
+          bg1: "#e4ede1", bg2: "#c8d9c2", stroke: "#3d5936", fill: "#6e9463",
+          art: `<path d="M122 152c8-36 32-58 64-66-6 34-28 58-64 66z" fill="#7da371" stroke="#3d5936" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M122 152c20-20 40-38 64-66" stroke="#3d5936" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+        },
+        "Semillas": {
+          bg1: "#ece7dc", bg2: "#d8cfbe", stroke: "#544c3d", fill: "#8f836c",
+          art: `<ellipse cx="132" cy="110" rx="8" ry="13" transform="rotate(-20 132 110)" fill="#8f836c" stroke="#544c3d" stroke-width="2.5"/>
+                <ellipse cx="164" cy="108" rx="8" ry="13" transform="rotate(25 164 108)" fill="#b3a58b" stroke="#544c3d" stroke-width="2.5"/>
+                <ellipse cx="148" cy="134" rx="8" ry="13" transform="rotate(10 148 134)" fill="#6e6452" stroke="#544c3d" stroke-width="2.5"/>`
+        },
+        "Sushi": {
+          bg1: "#e6ebe4", bg2: "#cdd7ca", stroke: "#354738", fill: "#58735c",
+          art: `<ellipse cx="150" cy="122" rx="34" ry="26" fill="#354738"/>
+                <ellipse cx="150" cy="118" rx="28" ry="20" fill="#fffdf9"/>
+                <circle cx="150" cy="118" r="9" fill="#d97254"/>`
+        }
+      };
+
+      const t = themes[cat] || {
+        bg1: "#efe6dc", bg2: "#dfd0c0", stroke: "#5c463a", fill: "#9c7c66",
+        art: `<rect x="122" y="92" width="56" height="64" rx="12" fill="#d6beaa" stroke="#5c463a" stroke-width="3"/>
+              <rect x="128" y="80" width="44" height="12" rx="5" fill="#8c6d58" stroke="#5c463a" stroke-width="2.5"/>`
+      };
+
+      return `
+        <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-${cat.replace(/\s+/g,'')}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${t.bg1}"/>
+              <stop offset="100%" stop-color="${t.bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="225" fill="url(#g-${cat.replace(/\s+/g,'')})"/>
+          <circle cx="150" cy="120" r="56" fill="rgba(255,255,255,0.45)"/>
+          ${t.art}
+        </svg>
+      `;
+    }
+
     const PRODUCTS = [
       // FRUTOS SECOS
       { id: "fs1", cat: "Frutos secos", name: "Almendras non pareil", v: [["100g",3500],["250g",8500],["500g",15800],["1 kg",30500]] },
@@ -500,10 +638,9 @@
       { id: "fs8", cat: "Frutos secos", name: "Nueces mariposa extra light", v: [["100g",2900],["250g",6500],["500g",13300],["1 kg",23900]] },
       { id: "fs9", cat: "Frutos secos", name: "Nueces pecan", v: [["100g",3200],["250g",8400],["500g",16500],["1 kg",32900]] },
       { id: "fs10", cat: "Frutos secos", name: "Pistachos tostados c/ cáscara salados", v: [["100g",5200],["250g",14200],["500g",26600]] },
-      // MIX CERVECERO
+      // MIXES
       { id: "mc1", cat: "Mixes", name: "Mix cervecero 1 (maní salado, maíz frito, girasol, sem. zap.)", v: [["100g",1800],["250g",3400],["500g",6200],["1 kg",11300]] },
       { id: "mc2", cat: "Mixes", name: "Mix cervecero 2 (maní salado, maíz frito, pistacho)", v: [["250g",8600],["500g",16200]] },
-      // MIX FRUTOS SECOS
       { id: "mf1", cat: "Mixes", name: "Mix frutos secos 1 (nueces, pasas uva, girasol, maní)", v: [["100g",1600],["250g",3800],["500g",7100],["1 kg",12900]] },
       { id: "mf2", cat: "Mixes", name: "Mix frutos secos 2 (almendras, nueces, castañas, maní)", v: [["100g",2900],["250g",6800],["500g",12500],["1 kg",23900]] },
       { id: "mf3", cat: "Mixes", name: "Mix frutos secos 3 (almendras, castañas, pasas, bananas)", v: [["100g",2500],["250g",5800],["500g",10900],["1 kg",20900]] },
@@ -511,37 +648,64 @@
       { id: "mf5", cat: "Mixes", name: "Mix frutos secos 5 (nueces, maní, avellanas, arándanos)", v: [["100g",3400],["250g",7600],["500g",14100],["1 kg",26700]] },
       { id: "mf6", cat: "Mixes", name: "Mix frutos secos 6 (almendras, nueces, castañas, avellanas)", v: [["100g",3900],["250g",9400],["500g",17200],["1 kg",32700]] },
       { id: "mf7", cat: "Mixes", name: "Mix frutos secos 7 (nuez pecan, castañas, almendras, pasas rubias)", v: [["100g",3200],["250g",7500],["500g",13800],["1 kg",26300]] },
-      // ACEITUNAS
+      // ALMACÉN
       { id: "ac1", cat: "Almacén", name: "Aceitunas verdes enteras escurridas", v: [["500g",8700]] },
       { id: "ac2", cat: "Almacén", name: "Aceitunas negras enteras escurridas", v: [["500g",9200]] },
-      // ALMOHADITAS
+      { id: "ce2", cat: "Almacén", name: "Fideos fusilli amaranto Wakas", v: [["300g",3200]] },
+      { id: "ds16", cat: "Almacén", name: "Dulce de leche deslactosado Doña Magdalena", v: [["450g",7900]] },
+      { id: "ds17", cat: "Almacén", name: "Dulce de leche con stevia Doña Magdalena", v: [["400g",9600]] },
+      { id: "ds18", cat: "Almacén", name: "Extracto de vainilla natural El Castillo", v: [["100 ml",7500]] },
+      { id: "ot1", cat: "Almacén", name: "Gelatina sin sabor", v: [["50g",2100],["100g",3900],["250g",8200],["500g",15900],["1 kg",31200]] },
+      { id: "ot2", cat: "Almacén", name: "Ghee Entrenuts", v: [["150g",6300]] },
+      { id: "ot5", cat: "Almacén", name: "Pancake vainilla keto Granger", v: [["400g",16900]] },
+      { id: "lb1", cat: "Almacén", name: "Leche de almendras", v: [["500 ml",3200]] },
+      { id: "lb2", cat: "Almacén", name: "Leche de coco en polvo", v: [["250g",5800],["500g",10200],["1 kg",19500]] },
+      { id: "mp2", cat: "Almacén", name: "Mermelada frutos rojos sin azúcar", v: [["360g",9600]] },
+      { id: "mp3", cat: "Almacén", name: "Mermelada frutilla Beepure", v: [["450g",7500]] },
+      { id: "mp4", cat: "Almacén", name: "Miel líquida Beepure premium", v: [["500g",7900]] },
+      { id: "mp5", cat: "Almacén", name: "Miel cremosa Beepure premium", v: [["500g",8300]] },
+      { id: "mp6", cat: "Almacén", name: "Pasta de maní Entrenuts", v: [["370g",3400]] },
+      { id: "mp7", cat: "Almacén", name: "Pan rústico Mylen multisemillas", v: [["550g",4200]] },
+      { id: "mp8", cat: "Almacén", name: "Polen granulado", v: [["100g",3100],["250g",7700],["500g",14500]] },
+      { id: "st1", cat: "Almacén", name: "Stevia Kony en polvo", v: [["50 sobres",4200]] },
+      { id: "st2", cat: "Almacén", name: "Stevia Kony líquida", v: [["100 ml",3300]] },
+      { id: "su10", cat: "Almacén", name: "Vinagre de manzana", v: [["250 ml",7100]] },
+      // CEREALES Y AVENA
       { id: "al1", cat: "Cereales y avena", name: "Almohaditas avellana / frutilla / limón", v: [["250g",2800],["500g",5800]] },
       { id: "al2", cat: "Cereales y avena", name: "Almohaditas chocolate / mix almohaditas", v: [["250g",3500],["500g",6600]] },
-      // ARROZ
-      { id: "ar1", cat: "Arroz y legumbres", name: "Arroz basmati", v: [["500g",3400],["1 kg",6500]] },
-      { id: "ar2", cat: "Arroz y legumbres", name: "Arroz carnaroli", v: [["500g",2300],["1 kg",4400]] },
-      { id: "ar3", cat: "Arroz y legumbres", name: "Arroz negro", v: [["500g",2200],["1 kg",4200]] },
-      { id: "ar4", cat: "Arroz y legumbres", name: "Arroz yamaní integral", v: [["500g",1800],["1 kg",3400]] },
-      // AVENA
       { id: "av1", cat: "Cereales y avena", name: "Avena instantánea", v: [["500g",1900],["1 kg",3600]] },
       { id: "av2", cat: "Cereales y avena", name: "Avena tradicional sin gluten Cumaná", v: [["400g",2900]] },
       { id: "av3", cat: "Cereales y avena", name: "Avena extrafina", v: [["500g",1900],["1 kg",3600]] },
       { id: "av4", cat: "Cereales y avena", name: "Salvado de avena", v: [["500g",1100],["1 kg",1800]] },
-      // CEREALES & SNACKS
       { id: "ce1", cat: "Cereales y avena", name: "Copo maíz con o sin azúcar", v: [["250g",1800],["500g",3500],["1 kg",6100]] },
-      { id: "ce2", cat: "Almacén", name: "Fideos fusilli amaranto Wakas", v: [["300g",3200]] },
       { id: "ce3", cat: "Cereales y avena", name: "Maíz frito mostaza y miel", v: [["100g",2500],["250g",4900],["500g",9400],["1 kg",17500]] },
       { id: "ce4", cat: "Cereales y avena", name: "Quinoa pop", v: [["100g",1000],["250g",2400],["500g",4500]] },
       { id: "ce5", cat: "Cereales y avena", name: "Trigo burgol fino", v: [["500g",1400],["1 kg",2600]] },
       { id: "ce6", cat: "Cereales y avena", name: "Tutuca", v: [["100g",1000],["250g",2400],["500g",4500]] },
-      { id: "ce7", cat: "Dulces y snacks", name: "Barrita de cereal proteica", v: [["Unidad",2300]] },
-      { id: "ce8", cat: "Dulces y snacks", name: "Bocaditos de higo y nuez", v: [["1 unidad",800],["Pack x5",3500]] },
-      // ACEITES Y ACETO
+      { id: "ot6", cat: "Cereales y avena", name: "Granola tradicional", v: [["100g",1600],["250g",4100],["500g",7800],["1 kg",14900]] },
+      { id: "ot7", cat: "Cereales y avena", name: "Granola arándanos y coco", v: [["100g",1800],["250g",4400],["500g",8100],["1 kg",15200]] },
+      { id: "ot8", cat: "Cereales y avena", name: "Granola manzana y canela", v: [["100g",1800],["250g",4400],["500g",8100],["1 kg",15200]] },
+      // ARROZ Y LEGUMBRES
+      { id: "ar1", cat: "Arroz y legumbres", name: "Arroz basmati", v: [["500g",3400],["1 kg",6500]] },
+      { id: "ar2", cat: "Arroz y legumbres", name: "Arroz carnaroli", v: [["500g",2300],["1 kg",4400]] },
+      { id: "ar3", cat: "Arroz y legumbres", name: "Arroz negro", v: [["500g",2200],["1 kg",4200]] },
+      { id: "ar4", cat: "Arroz y legumbres", name: "Arroz yamaní integral", v: [["500g",1800],["1 kg",3400]] },
+      { id: "lg1", cat: "Arroz y legumbres", name: "Arvejas enteras", v: [["500g",800],["1 kg",1500]] },
+      { id: "lg2", cat: "Arroz y legumbres", name: "Garbanzos", v: [["500g",1400],["1 kg",2500]] },
+      { id: "lg3", cat: "Arroz y legumbres", name: "Lentejas", v: [["500g",1600],["1 kg",3100]] },
+      { id: "lg4", cat: "Arroz y legumbres", name: "Lentejas turcas", v: [["250g",2200],["500g",4200],["1 kg",8100]] },
+      { id: "lg5", cat: "Arroz y legumbres", name: "Lentejón", v: [["500g",1500],["1 kg",2900]] },
+      { id: "lg6", cat: "Arroz y legumbres", name: "Maíz blanco o colorado partido", v: [["500g",1800],["1 kg",3100]] },
+      { id: "lg7", cat: "Arroz y legumbres", name: "Porotos aduki", v: [["500g",1500],["1 kg",2800]] },
+      { id: "lg8", cat: "Arroz y legumbres", name: "Maíz pisingallo", v: [["500g",900],["1 kg",1700]] },
+      { id: "lg9", cat: "Arroz y legumbres", name: "Porotos alubia", v: [["500g",1600],["1 kg",2900]] },
+      { id: "lg10", cat: "Arroz y legumbres", name: "Porotos pallares", v: [["500g",4500],["1 kg",8400]] },
+      { id: "lg11", cat: "Arroz y legumbres", name: "Soja texturizada", v: [["500g",1200],["1 kg",2800]] },
+      // CONDIMENTOS Y ACEITES
       { id: "ao1", cat: "Condimentos y aceites", name: "Aceite de oliva Fincas Riojanas (plástico)", v: [["500 ml",6200],["1 litro",10900]] },
       { id: "ao2", cat: "Condimentos y aceites", name: "Aceite de oliva Del Árbol (vidrio)", v: [["500 ml",16500]] },
       { id: "ao3", cat: "Condimentos y aceites", name: "Aceite de coco Entrenuts", v: [["200 cc",4300],["360 cc",8400]] },
       { id: "ao4", cat: "Condimentos y aceites", name: "Aceto balsámico Alcaraz", v: [["250 ml",5700]] },
-      // ESPECIAS
       { id: "es1", cat: "Condimentos y aceites", name: "Anís estrellado", v: [["50g",2300],["100g",4400],["250g",9600],["500g",18600]] },
       { id: "es2", cat: "Condimentos y aceites", name: "Ají molido", v: [["100g",1400],["250g",3100],["500g",5800],["1 kg",10800]] },
       { id: "es3", cat: "Condimentos y aceites", name: "Ajo picado o ajo en polvo", v: [["100g",1400],["250g",3100],["500g",5800],["1 kg",10800]] },
@@ -564,13 +728,14 @@
       { id: "es20", cat: "Condimentos y aceites", name: "Pimienta negra en polvo", v: [["50g",1700],["100g",2600],["250g",5800]] },
       { id: "es21", cat: "Condimentos y aceites", name: "Provenzal", v: [["50g",900],["100g",1600],["250g",3200],["500g",6100],["1 kg",11400]] },
       { id: "es22", cat: "Condimentos y aceites", name: "Romero", v: [["50g",900],["100g",1600],["250g",3200],["500g",6100],["1 kg",11400]] },
-      // SAL
       { id: "sa1", cat: "Condimentos y aceites", name: "Sal marina entrefina", v: [["500g",2800]] },
       { id: "sa2", cat: "Condimentos y aceites", name: "Sal marina entrefina con especias", v: [["250g",3100]] },
       { id: "sa3", cat: "Condimentos y aceites", name: "Sal rosada Himalaya fina", v: [["250g",1200],["500g",2100],["1 kg",3900]] },
       { id: "sa4", cat: "Condimentos y aceites", name: "Sal rosada Himalaya gruesa", v: [["250g",1300],["500g",2200],["1 kg",4000]] },
       { id: "sa5", cat: "Condimentos y aceites", name: "Sal sin sodio con especias", v: [["70g",3900]] },
-      // DULCES, GALLETITAS, CHOCOLATE
+      // DULCES Y SNACKS
+      { id: "ce7", cat: "Dulces y snacks", name: "Barrita de cereal proteica", v: [["Unidad",2300]] },
+      { id: "ce8", cat: "Dulces y snacks", name: "Bocaditos de higo y nuez", v: [["1 unidad",800],["Pack x5",3500]] },
       { id: "ds1", cat: "Dulces y snacks", name: "Caramelos jengibre suave (10u)", v: [["10u",1200]] },
       { id: "ds2", cat: "Dulces y snacks", name: "Pepas Mylen memb/batata con chía", v: [["260g",2400],["1 kg",8800]] },
       { id: "ds3", cat: "Dulces y snacks", name: "Cookies avena, almendras y vainilla", v: [["120g",2200]] },
@@ -586,9 +751,10 @@
       { id: "ds13", cat: "Dulces y snacks", name: "Lentejas de chocolate multicolor", v: [["100g",1900],["250g",4600],["500g",8800]] },
       { id: "ds14", cat: "Dulces y snacks", name: "Maní con chocolate", v: [["100g",3400],["250g",8200],["500g",15900]] },
       { id: "ds15", cat: "Dulces y snacks", name: "Pasas de uva con chocolate", v: [["100g",3500],["250g",8400],["500g",16200],["1 kg",31200]] },
-      { id: "ds16", cat: "Almacén", name: "Dulce de leche deslactosado Doña Magdalena", v: [["450g",7900]] },
-      { id: "ds17", cat: "Almacén", name: "Dulce de leche con stevia Doña Magdalena", v: [["400g",9600]] },
-      { id: "ds18", cat: "Almacén", name: "Extracto de vainilla natural El Castillo", v: [["100 ml",7500]] },
+      { id: "ot3", cat: "Dulces y snacks", name: "Garrapiñadas de almendras", v: [["100g",3200],["250g",8200],["500g",15300],["1 kg",28700]] },
+      { id: "ot4", cat: "Dulces y snacks", name: "Garrapiñadas de maní", v: [["250g",2300],["500g",4300],["1 kg",8200]] },
+      { id: "mp1", cat: "Dulces y snacks", name: "Maní crocante queso o jamón", v: [["250g",1800],["500g",3400],["1 kg",6200]] },
+      { id: "su11", cat: "Dulces y snacks", name: "Tostadas arroz integral chía", v: [["120g",1900]] },
       // FRUTAS DESECADAS
       { id: "fd1", cat: "Frutas desecadas", name: "Chip de banana", v: [["100g",1600],["250g",3400],["500g",6200],["1 kg",11900]] },
       { id: "fd2", cat: "Frutas desecadas", name: "Ciruelas sin carozo", v: [["250g",3500],["500g",6800],["1 kg",12900]] },
@@ -604,21 +770,12 @@
       { id: "fd12", cat: "Frutas desecadas", name: "Peras deshidratadas", v: [["250g",6600],["500g",12400],["1 kg",23100]] },
       { id: "fd13", cat: "Frutas desecadas", name: "Tomates desecados", v: [["100g",1900],["250g",4300],["500g",8200],["1 kg",15800]] },
       { id: "fd14", cat: "Frutas desecadas", name: "Tomate cherry desecado", v: [["100g",2500],["250g",4800],["500g",9200]] },
-      // FRUTOS ROJOS CONGELADOS
+      // CONGELADOS
       { id: "fr1", cat: "Congelados", name: "Arándanos congelados", v: [["500g",5900],["1 kg",11300]] },
       { id: "fr2", cat: "Congelados", name: "Frambuesas congeladas", v: [["500g",12600],["1 kg",23400]] },
       { id: "fr3", cat: "Congelados", name: "Frutillas congeladas", v: [["500g",4800],["1 kg",9300]] },
       { id: "fr4", cat: "Congelados", name: "Zarzamora congelada", v: [["500g",6700],["1 kg",13700]] },
       { id: "fr5", cat: "Congelados", name: "Mix frutos rojos (arándano, frambuesa, frutilla, zarzamora)", v: [["500g",8300],["1 kg",15500]] },
-      // OTROS ALMACÉN & GRANOLAS
-      { id: "ot1", cat: "Almacén", name: "Gelatina sin sabor", v: [["50g",2100],["100g",3900],["250g",8200],["500g",15900],["1 kg",31200]] },
-      { id: "ot2", cat: "Almacén", name: "Ghee Entrenuts", v: [["150g",6300]] },
-      { id: "ot3", cat: "Dulces y snacks", name: "Garrapiñadas de almendras", v: [["100g",3200],["250g",8200],["500g",15300],["1 kg",28700]] },
-      { id: "ot4", cat: "Dulces y snacks", name: "Garrapiñadas de maní", v: [["250g",2300],["500g",4300],["1 kg",8200]] },
-      { id: "ot5", cat: "Almacén", name: "Pancake vainilla keto Granger", v: [["400g",16900]] },
-      { id: "ot6", cat: "Cereales y avena", name: "Granola tradicional", v: [["100g",1600],["250g",4100],["500g",7800],["1 kg",14900]] },
-      { id: "ot7", cat: "Cereales y avena", name: "Granola arándanos y coco", v: [["100g",1800],["250g",4400],["500g",8100],["1 kg",15200]] },
-      { id: "ot8", cat: "Cereales y avena", name: "Granola manzana y canela", v: [["100g",1800],["250g",4400],["500g",8100],["1 kg",15200]] },
       // HARINAS
       { id: "ha1", cat: "Harinas", name: "Fécula de maíz Dicomere", v: [["450g",2100]] },
       { id: "ha2", cat: "Harinas", name: "Fécula de mandioca Dicomere / Femag", v: [["450g",2500],["1 kg",3600]] },
@@ -636,7 +793,7 @@
       { id: "ha14", cat: "Harinas", name: "Premezcla universal Dicomere", v: [["450g",2400]] },
       { id: "ha15", cat: "Harinas", name: "Polvo de hornear", v: [["100g",900],["250g",1600],["500g",3300],["1 kg",5800]] },
       { id: "ha16", cat: "Harinas", name: "Semolín", v: [["250g",800],["500g",1300],["1 kg",2500]] },
-      // HIERBAS & INFUSIONES
+      // HIERBAS Y TÉ
       { id: "hi1", cat: "Hierbas y té", name: "Boldo", v: [["50g",1200],["100g",2100],["250g",4500]] },
       { id: "hi2", cat: "Hierbas y té", name: "Burrito", v: [["50g",900],["100g",2200],["250g",4700],["500g",9000]] },
       { id: "hi3", cat: "Hierbas y té", name: "Caléndula", v: [["50g",1300],["100g",2100],["250g",4400]] },
@@ -654,30 +811,7 @@
       { id: "hi15", cat: "Hierbas y té", name: "Mix matero (burrito, hibiscus, caléndula, coco)", v: [["Bolsa 50g",1200],["Frasco 150g",2500]] },
       { id: "hi16", cat: "Hierbas y té", name: "Mix té 12 saquitos distintas variedades", v: [["Caja 12u",5800]] },
       { id: "hi17", cat: "Hierbas y té", name: "Yerba sin palos", v: [["500g",2900],["1 kg",5600]] },
-      // BEBIDAS & LEGUMBRES
-      { id: "lb1", cat: "Almacén", name: "Leche de almendras", v: [["500 ml",3200]] },
-      { id: "lb2", cat: "Almacén", name: "Leche de coco en polvo", v: [["250g",5800],["500g",10200],["1 kg",19500]] },
-      { id: "lg1", cat: "Arroz y legumbres", name: "Arvejas enteras", v: [["500g",800],["1 kg",1500]] },
-      { id: "lg2", cat: "Arroz y legumbres", name: "Garbanzos", v: [["500g",1400],["1 kg",2500]] },
-      { id: "lg3", cat: "Arroz y legumbres", name: "Lentejas", v: [["500g",1600],["1 kg",3100]] },
-      { id: "lg4", cat: "Arroz y legumbres", name: "Lentejas turcas", v: [["250g",2200],["500g",4200],["1 kg",8100]] },
-      { id: "lg5", cat: "Arroz y legumbres", name: "Lentejón", v: [["500g",1500],["1 kg",2900]] },
-      { id: "lg6", cat: "Arroz y legumbres", name: "Maíz blanco o colorado partido", v: [["500g",1800],["1 kg",3100]] },
-      { id: "lg7", cat: "Arroz y legumbres", name: "Porotos aduki", v: [["500g",1500],["1 kg",2800]] },
-      { id: "lg8", cat: "Arroz y legumbres", name: "Maíz pisingallo", v: [["500g",900],["1 kg",1700]] },
-      { id: "lg9", cat: "Arroz y legumbres", name: "Porotos alubia", v: [["500g",1600],["1 kg",2900]] },
-      { id: "lg10", cat: "Arroz y legumbres", name: "Porotos pallares", v: [["500g",4500],["1 kg",8400]] },
-      { id: "lg11", cat: "Arroz y legumbres", name: "Soja texturizada", v: [["500g",1200],["1 kg",2800]] },
-      // MANI CROCANTE, MERMELADAS, MIEL, PASTA, PAN, POLEN
-      { id: "mp1", cat: "Dulces y snacks", name: "Maní crocante queso o jamón", v: [["250g",1800],["500g",3400],["1 kg",6200]] },
-      { id: "mp2", cat: "Almacén", name: "Mermelada frutos rojos sin azúcar", v: [["360g",9600]] },
-      { id: "mp3", cat: "Almacén", name: "Mermelada frutilla Beepure", v: [["450g",7500]] },
-      { id: "mp4", cat: "Almacén", name: "Miel líquida Beepure premium", v: [["500g",7900]] },
-      { id: "mp5", cat: "Almacén", name: "Miel cremosa Beepure premium", v: [["500g",8300]] },
-      { id: "mp6", cat: "Almacén", name: "Pasta de maní Entrenuts", v: [["370g",3400]] },
-      { id: "mp7", cat: "Almacén", name: "Pan rústico Mylen multisemillas", v: [["550g",4200]] },
-      { id: "mp8", cat: "Almacén", name: "Polen granulado", v: [["100g",3100],["250g",7700],["500g",14500]] },
-      // SEMILLAS Y SÉSAMO
+      // SEMILLAS
       { id: "se1", cat: "Semillas", name: "Amapola", v: [["100g",1500],["250g",3200],["500g",6200],["1 kg",11900]] },
       { id: "se2", cat: "Semillas", name: "Chía", v: [["100g",1200],["250g",2800],["500g",5200],["1 kg",9800]] },
       { id: "se3", cat: "Semillas", name: "Cous cous", v: [["250g",2300],["500g",4500],["1 kg",8600]] },
@@ -690,9 +824,7 @@
       { id: "se10", cat: "Semillas", name: "Sésamo blanco", v: [["100g",1100],["250g",2400],["500g",4700],["1 kg",9100]] },
       { id: "se11", cat: "Semillas", name: "Sésamo integral", v: [["100g",900],["250g",1900],["500g",4200],["1 kg",8200]] },
       { id: "se12", cat: "Semillas", name: "Sésamo negro", v: [["100g",1500],["250g",3400],["500g",6400],["1 kg",11900]] },
-      // STEVIA, SUSHI, VINAGRE, TOSTADAS
-      { id: "st1", cat: "Almacén", name: "Stevia Kony en polvo", v: [["50 sobres",4200]] },
-      { id: "st2", cat: "Almacén", name: "Stevia Kony líquida", v: [["100 ml",3300]] },
+      // SUSHI
       { id: "su1", cat: "Sushi", name: "Algas yaki nori (10 lám.)", v: [["Pack 10",8200]] },
       { id: "su2", cat: "Sushi", name: "Arroz koshihikari", v: [["500g",1200],["1 kg",2300]] },
       { id: "su3", cat: "Sushi", name: "Esterilla para sushi 24x24", v: [["Unidad",3200]] },
@@ -701,9 +833,7 @@
       { id: "su6", cat: "Sushi", name: "Salsa de soja Bitarwan", v: [["500 ml",5400]] },
       { id: "su7", cat: "Sushi", name: "Salsa teriyaki Chi House", v: [["250 ml",5600]] },
       { id: "su8", cat: "Sushi", name: "Palitos sushi", v: [["Par",1000]] },
-      { id: "su9", cat: "Sushi", name: "Vinagre de arroz Chi House", v: [["250 ml",5200]] },
-      { id: "su10", cat: "Almacén", name: "Vinagre de manzana", v: [["250 ml",7100]] },
-      { id: "su11", cat: "Dulces y snacks", name: "Tostadas arroz integral chía", v: [["120g",1900]] }
+      { id: "su9", cat: "Sushi", name: "Vinagre de arroz Chi House", v: [["250 ml",5200]] }
     ];
 
     let activeCategory = "Todo";
@@ -749,9 +879,16 @@
       document.getElementById("catalog-grid").innerHTML = filtered.map(p => {
         const idx = selectedIdx[p.id] || 0;
         const current = p.v[idx];
+        const media = p.img
+          ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />`
+          : genericIllustration(p.cat);
+
         return `
           <article class="card">
-            <div class="card-media">${p.cat}</div>
+            <div class="card-media">
+              <span class="cat-chip">${p.cat}</span>
+              ${media}
+            </div>
             <div class="card-body">
               <h3 class="card-title">${p.name}</h3>
               ${p.v.length > 1
