@@ -248,7 +248,7 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(255, 253, 251, 0.88);
+      background: rgba(255, 253, 251, 0.9);
       color: var(--ink);
       font-size: 10px;
       font-weight: 600;
@@ -522,106 +522,208 @@
     const WHATSAPP_NUMBER = "5493416145156";
     const STORAGE_KEY = "mora_dietetica_cart_v2";
 
-    // Ilustraciones genéricas SVG por categoría (se reemplazan solas si agregás img: "./foto.jpg" en un producto)
-    function genericIllustration(cat) {
-      const themes = {
-        "Frutos secos": {
-          bg1: "#efe2d3", bg2: "#e0c8ae", stroke: "#6e472b", fill: "#b07d52",
-          art: `<ellipse cx="132" cy="118" rx="22" ry="34" transform="rotate(-24 132 118)" fill="#b07d52" stroke="#6e472b" stroke-width="3"/>
-                <path d="M124 94c6 14 8 28 4 46M136 91c6 15 8 30 3 49" stroke="#6e472b" stroke-width="2" fill="none" stroke-linecap="round"/>
-                <ellipse cx="176" cy="128" rx="20" ry="31" transform="rotate(20 176 128)" fill="#c99768" stroke="#6e472b" stroke-width="3"/>
-                <path d="M170 106c5 13 5 26 0 42" stroke="#6e472b" stroke-width="2" fill="none" stroke-linecap="round"/>`
-        },
-        "Mixes": {
-          bg1: "#f0e3d0", bg2: "#dec5a4", stroke: "#6b4c2e", fill: "#c28b4e",
-          art: `<path d="M96 116h108c-4 32-26 48-54 48s-50-16-54-48z" fill="#d9b489" stroke="#6b4c2e" stroke-width="3"/>
-                <circle cx="122" cy="108" r="12" fill="#b87a44" stroke="#6b4c2e" stroke-width="2.5"/>
-                <circle cx="150" cy="104" r="14" fill="#8f5d38" stroke="#6b4c2e" stroke-width="2.5"/>
-                <circle cx="178" cy="109" r="11" fill="#d49b54" stroke="#6b4c2e" stroke-width="2.5"/>`
-        },
-        "Cereales y avena": {
-          bg1: "#f3ead8", bg2: "#e4d2b0", stroke: "#755a2b", fill: "#cfa24c",
-          art: `<path d="M150 166V74" stroke="#755a2b" stroke-width="3" stroke-linecap="round"/>
-                <ellipse cx="136" cy="96" rx="14" ry="7" transform="rotate(-35 136 96)" fill="#cfa24c" stroke="#755a2b" stroke-width="2.5"/>
-                <ellipse cx="164" cy="96" rx="14" ry="7" transform="rotate(35 164 96)" fill="#cfa24c" stroke="#755a2b" stroke-width="2.5"/>
-                <ellipse cx="136" cy="120" rx="14" ry="7" transform="rotate(-35 136 120)" fill="#cfa24c" stroke="#755a2b" stroke-width="2.5"/>
-                <ellipse cx="164" cy="120" rx="14" ry="7" transform="rotate(35 164 120)" fill="#cfa24c" stroke="#755a2b" stroke-width="2.5"/>`
-        },
-        "Arroz y legumbres": {
-          bg1: "#eee6d9", bg2: "#dcd0bc", stroke: "#5c4d3c", fill: "#b89f7d",
-          art: `<path d="M100 118h100c-5 30-24 44-50 44s-45-14-50-44z" fill="#cbb595" stroke="#5c4d3c" stroke-width="3"/>
-                <ellipse cx="130" cy="108" rx="9" ry="5" fill="#fffdf8" stroke="#5c4d3c" stroke-width="2"/>
-                <ellipse cx="152" cy="104" rx="9" ry="5" fill="#fffdf8" stroke="#5c4d3c" stroke-width="2"/>
-                <ellipse cx="172" cy="110" rx="9" ry="5" fill="#fffdf8" stroke="#5c4d3c" stroke-width="2"/>`
-        },
-        "Condimentos y aceites": {
-          bg1: "#f3e3d3", bg2: "#e3c5a8", stroke: "#7a4424", fill: "#c96f3b",
-          art: `<rect x="128" y="88" width="44" height="68" rx="12" fill="#e59a54" stroke="#7a4424" stroke-width="3"/>
-                <rect x="138" y="72" width="24" height="16" rx="4" fill="#8f5a38" stroke="#7a4424" stroke-width="2.5"/>
-                <circle cx="150" cy="124" r="11" fill="#fff3e4" stroke="#7a4424" stroke-width="2"/>`
-        },
-        "Dulces y snacks": {
-          bg1: "#f2e1dc", bg2: "#e2c4bc", stroke: "#693b32", fill: "#9e5849",
-          art: `<circle cx="150" cy="122" r="36" fill="#c98e63" stroke="#693b32" stroke-width="3"/>
-                <circle cx="138" cy="112" r="4" fill="#4f2a22"/>
-                <circle cx="160" cy="110" r="4.5" fill="#4f2a22"/>
-                <circle cx="148" cy="130" r="4" fill="#4f2a22"/>
-                <circle cx="164" cy="128" r="3.5" fill="#4f2a22"/>`
-        },
-        "Frutas desecadas": {
-          bg1: "#f4e4d2", bg2: "#e6c7a3", stroke: "#7c4b22", fill: "#d98a3c",
-          art: `<circle cx="150" cy="120" r="36" fill="#e69d45" stroke="#7c4b22" stroke-width="3"/>
-                <circle cx="150" cy="120" r="24" fill="#f7c479" stroke="#7c4b22" stroke-width="2"/>
-                <path d="M150 96v48M126 120h48M133 103l34 34M167 103l-34 34" stroke="#7c4b22" stroke-width="2"/>`
-        },
-        "Congelados": {
-          bg1: "#e3ecf2", bg2: "#c8d9e6", stroke: "#3b566e", fill: "#7fa4c2",
-          art: `<circle cx="136" cy="126" r="18" fill="#8b5a7c" stroke="#3b566e" stroke-width="2.5"/>
-                <circle cx="164" cy="124" r="18" fill="#b85c6f" stroke="#3b566e" stroke-width="2.5"/>
-                <path d="M150 76v24M139 88h22M142 80l16 16M158 80l-16 16" stroke="#3b566e" stroke-width="2.5" stroke-linecap="round"/>`
-        },
-        "Harinas": {
-          bg1: "#f2ece4", bg2: "#e2d7c8", stroke: "#5c4e3e", fill: "#cbbba6",
-          art: `<path d="M116 90h68l8 66H108l8-66z" fill="#fffaf2" stroke="#5c4e3e" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M116 90c10 8 22 8 34 0 12 8 24 8 34 0" stroke="#5c4e3e" stroke-width="2.5" fill="none"/>
-                <circle cx="150" cy="126" r="12" fill="#e2d7c8"/>`
-        },
-        "Hierbas y té": {
-          bg1: "#e4ede1", bg2: "#c8d9c2", stroke: "#3d5936", fill: "#6e9463",
-          art: `<path d="M122 152c8-36 32-58 64-66-6 34-28 58-64 66z" fill="#7da371" stroke="#3d5936" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M122 152c20-20 40-38 64-66" stroke="#3d5936" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
-        },
-        "Semillas": {
-          bg1: "#ece7dc", bg2: "#d8cfbe", stroke: "#544c3d", fill: "#8f836c",
-          art: `<ellipse cx="132" cy="110" rx="8" ry="13" transform="rotate(-20 132 110)" fill="#8f836c" stroke="#544c3d" stroke-width="2.5"/>
-                <ellipse cx="164" cy="108" rx="8" ry="13" transform="rotate(25 164 108)" fill="#b3a58b" stroke="#544c3d" stroke-width="2.5"/>
-                <ellipse cx="148" cy="134" rx="8" ry="13" transform="rotate(10 148 134)" fill="#6e6452" stroke="#544c3d" stroke-width="2.5"/>`
-        },
-        "Sushi": {
-          bg1: "#e6ebe4", bg2: "#cdd7ca", stroke: "#354738", fill: "#58735c",
-          art: `<ellipse cx="150" cy="122" rx="34" ry="26" fill="#354738"/>
-                <ellipse cx="150" cy="118" rx="28" ry="20" fill="#fffdf9"/>
-                <circle cx="150" cy="118" r="9" fill="#d97254"/>`
-        }
-      };
+    // Ilustración personalizada según el producto exacto
+    function productIllustration(prod) {
+      const n = prod.name.toLowerCase();
+      let bg1 = "#efe6dc", bg2 = "#dfd0c0", art = "";
 
-      const t = themes[cat] || {
-        bg1: "#efe6dc", bg2: "#dfd0c0", stroke: "#5c463a", fill: "#9c7c66",
-        art: `<rect x="122" y="92" width="56" height="64" rx="12" fill="#d6beaa" stroke="#5c463a" stroke-width="3"/>
-              <rect x="128" y="80" width="44" height="12" rx="5" fill="#8c6d58" stroke="#5c463a" stroke-width="2.5"/>`
-      };
+      // 1. FRUTOS SECOS ESPECÍFICOS
+      if (n.includes("almendra") && !n.includes("harina") && !n.includes("leche") && !n.includes("mix") && !n.includes("garrapiñada") && !n.includes("cookies")) {
+        bg1 = "#f3e5d6"; bg2 = "#e4cbb0";
+        art = `<path d="M135 82 C158 100, 158 142, 135 160 C112 142, 112 100, 135 82 Z" fill="#b87c4c" stroke="#633c1e" stroke-width="3"/>
+               <path d="M135 92 C143 110, 143 132, 135 150 M127 98 C132 114, 132 128, 127 144" stroke="#633c1e" stroke-width="2" fill="none" stroke-linecap="round"/>
+               <path d="M172 96 C192 112, 192 148, 172 164 C152 148, 152 112, 172 96 Z" fill="#c98f5d" stroke="#633c1e" stroke-width="3" transform="rotate(18 172 130)"/>
+               <path d="M172 105 C178 120, 178 138, 172 154" stroke="#633c1e" stroke-width="2" fill="none" stroke-linecap="round" transform="rotate(18 172 130)"/>`;
+      } else if (n.includes("nuez") || n.includes("nueces")) {
+        bg1 = "#efe1cf"; bg2 = "#dec4a4";
+        art = `<path d="M150 92 C130 82, 108 98, 112 120 C106 140, 128 158, 150 146 C172 158, 194 140, 188 120 C192 98, 170 82, 150 92 Z" fill="#cca06e" stroke="#694626" stroke-width="3"/>
+               <path d="M150 92 V146 M124 108 Q138 118 126 132 M176 108 Q162 118 174 132" stroke="#694626" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+      } else if (n.includes("avellana")) {
+        bg1 = "#f1e2d3"; bg2 = "#dfc3a8";
+        art = `<circle cx="136" cy="126" r="24" fill="#9c5c34" stroke="#522c14" stroke-width="3"/>
+               <path d="M114 118 Q136 104 158 118" fill="#d9b38c" stroke="#522c14" stroke-width="2.5"/>
+               <circle cx="174" cy="132" r="21" fill="#b36e42" stroke="#522c14" stroke-width="3"/>
+               <path d="M155 125 Q174 113 193 125" fill="#e3c3a3" stroke="#522c14" stroke-width="2.5"/>`;
+      } else if (n.includes("castaña")) {
+        bg1 = "#f4eadc"; bg2 = "#e6d2b5";
+        art = `<path d="M122 104 C138 82, 184 94, 182 128 C180 152, 150 158, 138 144 C132 136, 146 126, 142 118 C136 110, 114 116, 122 104 Z" fill="#ebd5b3" stroke="#7a5c38" stroke-width="3"/>
+               <path d="M142 118 Q158 116 164 132" stroke="#7a5c38" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      } else if (n.includes("pistacho")) {
+        bg1 = "#e8efe0"; bg2 = "#cddbc0";
+        art = `<ellipse cx="148" cy="122" rx="26" ry="34" fill="#f2e6d5" stroke="#6b5c48" stroke-width="3"/>
+               <path d="M148 88 C136 108, 136 136, 148 156 C160 136, 160 108, 148 88 Z" fill="#8eb359" stroke="#476124" stroke-width="2.5"/>`;
+      } else if (n.includes("maní") || n.includes("mani")) {
+        if (n.includes("pasta")) {
+          bg1 = "#f2e3d0"; bg2 = "#e0c5a4";
+          art = `<rect x="122" y="96" width="56" height="62" rx="10" fill="#c78246" stroke="#5e3616" stroke-width="3"/>
+                 <rect x="126" y="82" width="48" height="14" rx="4" fill="#6e4423" stroke="#5e3616" stroke-width="2.5"/>
+                 <rect x="128" y="114" width="44" height="24" fill="#fff8ef"/>`;
+        } else {
+          bg1 = "#f4e8d4"; bg2 = "#e5cfa8";
+          art = `<path d="M126 102 C116 112, 124 124, 122 132 C118 144, 130 156, 142 150 C152 144, 152 132, 158 124 C168 114, 158 98, 144 96 C136 94, 130 98, 126 102 Z" fill="#e3be86" stroke="#78582a" stroke-width="3" transform="rotate(-15 142 124)"/>
+                 <path d="M164 114 C156 122, 162 132, 160 138 C158 148, 168 156, 178 152 C186 146, 186 136, 190 130 C196 122, 188 110, 178 108 Z" fill="#d9b073" stroke="#78582a" stroke-width="2.5"/>`;
+        }
+      }
+      // 2. AVENA Y CEREALES
+      else if (n.includes("avena")) {
+        bg1 = "#f5ecd9"; bg2 = "#e8d6b3";
+        art = `<path d="M98 126 H202 C196 154, 176 168, 150 168 C124 168, 104 154, 98 126 Z" fill="#d9be93" stroke="#6e532c" stroke-width="3"/>
+               <ellipse cx="126" cy="116" rx="14" ry="8" transform="rotate(-18 126 116)" fill="#f7e7c6" stroke="#6e532c" stroke-width="2.2"/>
+               <ellipse cx="152" cy="112" rx="15" ry="8" transform="rotate(12 152 112)" fill="#ebd2a4" stroke="#6e532c" stroke-width="2.2"/>
+               <ellipse cx="176" cy="118" rx="13" ry="7" transform="rotate(-10 176 118)" fill="#f7e7c6" stroke="#6e532c" stroke-width="2.2"/>
+               <ellipse cx="140" cy="123" rx="13" ry="7" fill="#fff4dc" stroke="#6e532c" stroke-width="2"/>
+               <ellipse cx="164" cy="123" rx="13" ry="7" fill="#e6ca98" stroke="#6e532c" stroke-width="2"/>`;
+      } else if (n.includes("almohadita")) {
+        bg1 = "#f3e3d5"; bg2 = "#e3c5ad";
+        art = `<rect x="112" y="96" width="44" height="36" rx="8" fill="#d9a566" stroke="#664122" stroke-width="3"/>
+               <path d="M116 114 H152" stroke="#522c16" stroke-width="4" stroke-linecap="round"/>
+               <rect x="148" y="114" width="44" height="36" rx="8" fill="#c99152" stroke="#664122" stroke-width="3"/>
+               <path d="M152 132 H188" stroke="#522c16" stroke-width="4" stroke-linecap="round"/>`;
+      } else if (n.includes("granola") || n.includes("copo") || n.includes("quinoa pop") || n.includes("tutuca") || n.includes("burgol")) {
+        bg1 = "#f4ead7"; bg2 = "#e5d2b0";
+        art = `<path d="M100 124 H200 C195 152, 175 166, 150 166 C125 166, 105 152, 100 124 Z" fill="#cfa872" stroke="#6b4e28" stroke-width="3"/>
+               <circle cx="125" cy="116" r="10" fill="#e8be74" stroke="#6b4e28" stroke-width="2"/>
+               <circle cx="145" cy="110" r="11" fill="#c78a46" stroke="#6b4e28" stroke-width="2"/>
+               <circle cx="166" cy="113" r="10" fill="#f0cf89" stroke="#6b4e28" stroke-width="2"/>
+               <circle cx="180" cy="120" r="8" fill="#9e6234" stroke="#6b4e28" stroke-width="2"/>`;
+      }
+      // 3. ARROZ Y LEGUMBRES
+      else if (n.includes("arroz") && !n.includes("tostadas") && !n.includes("vinagre") && !n.includes("harina") && !n.includes("condimento")) {
+        bg1 = "#f2eee6"; bg2 = "#e0d8c8";
+        art = `<path d="M102 122 H198 C192 150, 174 164, 150 164 C126 164, 108 150, 102 122 Z" fill="#8c6d53" stroke="#4f3b2b" stroke-width="3"/>
+               <path d="M108 122 C122 98, 178 98, 192 122 Z" fill="#fffdf9" stroke="#4f3b2b" stroke-width="2.5"/>
+               <ellipse cx="140" cy="112" rx="6" ry="2.5" fill="#d9cfc1"/>
+               <ellipse cx="160" cy="114" rx="6" ry="2.5" fill="#d9cfc1"/>`;
+      } else if (n.includes("lenteja") || n.includes("garbanzo") || n.includes("poroto") || n.includes("arveja") || n.includes("maíz") || n.includes("soja texturizada")) {
+        bg1 = "#efe4d6"; bg2 = "#decab0";
+        const beanColor = n.includes("arveja") ? "#7da356" : n.includes("garbanzo") || n.includes("maíz") ? "#e3b964" : "#9c5e3c";
+        art = `<ellipse cx="132" cy="114" rx="14" ry="10" transform="rotate(-20 132 114)" fill="${beanColor}" stroke="#4f3524" stroke-width="2.5"/>
+               <ellipse cx="168" cy="112" rx="14" ry="10" transform="rotate(22 168 112)" fill="${beanColor}" stroke="#4f3524" stroke-width="2.5"/>
+               <ellipse cx="150" cy="136" rx="15" ry="10" fill="${beanColor}" stroke="#4f3524" stroke-width="2.5"/>
+               <ellipse cx="124" cy="140" rx="12" ry="9" transform="rotate(15 124 140)" fill="${beanColor}" stroke="#4f3524" stroke-width="2.5"/>
+               <ellipse cx="176" cy="138" rx="12" ry="9" transform="rotate(-15 176 138)" fill="${beanColor}" stroke="#4f3524" stroke-width="2.5"/>`;
+      }
+      // 4. FRUTAS DESECADAS
+      else if (n.includes("pasa") || n.includes("ciruela") || n.includes("dátil") || n.includes("higo") || n.includes("arándano")) {
+        bg1 = "#ece2ec"; bg2 = "#d6c2d6";
+        art = `<ellipse cx="134" cy="118" rx="16" ry="22" transform="rotate(-18 134 118)" fill="#5c3858" stroke="#331c30" stroke-width="3"/>
+               <path d="M130 106 Q138 118 130 130" stroke="#8c5e87" stroke-width="2" fill="none"/>
+               <ellipse cx="168" cy="126" rx="15" ry="21" transform="rotate(20 168 126)" fill="#4a2b46" stroke="#331c30" stroke-width="3"/>
+               <path d="M164 114 Q172 126 164 138" stroke="#8c5e87" stroke-width="2" fill="none"/>`;
+      } else if (n.includes("coco")) {
+        bg1 = "#f4efe8"; bg2 = "#e4dbd0";
+        art = `<circle cx="150" cy="124" r="34" fill="#6e472b" stroke="#422815" stroke-width="3"/>
+               <circle cx="150" cy="124" r="26" fill="#fffdf9" stroke="#d9cfc3" stroke-width="2"/>
+               <circle cx="150" cy="124" r="14" fill="#efe8df"/>`;
+      } else if (n.includes("banana")) {
+        bg1 = "#f7efd4"; bg2 = "#ebd99f";
+        art = `<circle cx="134" cy="122" r="22" fill="#f5d469" stroke="#7d611c" stroke-width="3"/>
+               <circle cx="134" cy="122" r="6" fill="#d4ab3b"/>
+               <circle cx="168" cy="128" r="20" fill="#edd05f" stroke="#7d611c" stroke-width="3"/>
+               <circle cx="168" cy="128" r="5" fill="#d4ab3b"/>`;
+      } else if (n.includes("durazno") || n.includes("pera") || n.includes("naranja")) {
+        bg1 = "#f6e5d2"; bg2 = "#e8c8a4";
+        art = `<circle cx="150" cy="122" r="34" fill="#e89446" stroke="#7a4518" stroke-width="3"/>
+               <circle cx="150" cy="122" r="22" fill="#f7be79" stroke="#7a4518" stroke-width="2"/>`;
+      } else if (n.includes("tomate")) {
+        bg1 = "#f5e0dc"; bg2 = "#e6beb7";
+        art = `<circle cx="150" cy="124" r="30" fill="#c94b3c" stroke="#661e16" stroke-width="3"/>
+               <path d="M150 94 L142 84 M150 94 L158 84 M150 94 V80" stroke="#3d612c" stroke-width="3" stroke-linecap="round"/>`;
+      } else if (n.includes("hongo")) {
+        bg1 = "#ede4da"; bg2 = "#d9c9b8";
+        art = `<path d="M116 122 C116 94, 184 94, 184 122 Z" fill="#9c724e" stroke="#523822" stroke-width="3"/>
+               <rect x="140" y="122" width="20" height="34" rx="6" fill="#ebd9c5" stroke="#523822" stroke-width="3"/>`;
+      }
+      // 5. ACEITES, MIEL, DULCE DE LECHE, MERMELADAS, VINAGRE
+      else if (n.includes("aceite") || n.includes("aceto") || n.includes("vinagre") || n.includes("extracto") || n.includes("stevia") || n.includes("leche de almendras")) {
+        bg1 = "#ecf0df"; bg2 = "#d4dec0";
+        art = `<rect x="132" y="92" width="36" height="66" rx="8" fill="#8ca352" stroke="#455422" stroke-width="3"/>
+               <rect x="142" y="72" width="16" height="20" rx="3" fill="#b8c985" stroke="#455422" stroke-width="2.5"/>
+               <rect x="140" y="66" width="20" height="8" rx="2" fill="#5e3d24"/>
+               <rect x="136" y="112" width="28" height="24" fill="#fffdf7"/>`;
+      } else if (n.includes("miel") || n.includes("mermelada") || n.includes("dulce de leche") || n.includes("ghee") || n.includes("polen")) {
+        bg1 = "#f6ebd4"; bg2 = "#e8d2a2";
+        const jarFill = n.includes("mermelada") ? "#b84452" : n.includes("dulce") ? "#9c5e34" : "#e3a634";
+        art = `<rect x="122" y="96" width="56" height="60" rx="12" fill="${jarFill}" stroke="#614219" stroke-width="3"/>
+               <rect x="126" y="82" width="48" height="14" rx="4" fill="#f5ead6" stroke="#614219" stroke-width="2.5"/>
+               <rect x="130" y="114" width="40" height="22" rx="4" fill="#fffdf7"/>`;
+      }
+      // 6. HARINAS Y POLVOS
+      else if (n.includes("harina") || n.includes("fécula") || n.includes("premezcla") || n.includes("polvo") || n.includes("semolín") || n.includes("cacao") || n.includes("azúcar") || n.includes("sal ") || n.includes("bicarbonato") || n.includes("gelatina") || n.includes("leche de coco") || n.includes("pancake")) {
+        bg1 = "#f2ece4"; bg2 = "#e2d7c8";
+        art = `<path d="M118 88 H182 L190 158 H110 L118 88 Z" fill="#fffaf2" stroke="#5c4e3e" stroke-width="3" stroke-linejoin="round"/>
+               <path d="M118 88 Q150 98 182 88" stroke="#5c4e3e" stroke-width="2.5" fill="none"/>
+               <rect x="126" y="112" width="48" height="24" rx="4" fill="#e6dacb"/>`;
+      }
+      // 7. DULCES, GALLETITAS, CHOCOLATE, BARRITAS
+      else if (n.includes("cookie") || n.includes("pepa") || n.includes("gallet") || n.includes("tostada")) {
+        bg1 = "#f3e5d8"; bg2 = "#e4cbb5";
+        art = `<circle cx="150" cy="122" r="34" fill="#cf9663" stroke="#694021" stroke-width="3"/>
+               <circle cx="138" cy="112" r="4" fill="#4a2812"/>
+               <circle cx="162" cy="112" r="4" fill="#4a2812"/>
+               <circle cx="150" cy="126" r="5" fill="#a83b44"/>
+               <circle cx="138" cy="134" r="3.5" fill="#4a2812"/>
+               <circle cx="162" cy="134" r="3.5" fill="#4a2812"/>`;
+      } else if (n.includes("chocolate") || n.includes("barrita") || n.includes("garrapiñada") || n.includes("caramelo") || n.includes("bocadito") || n.includes("cascarita")) {
+        bg1 = "#efe0da"; bg2 = "#dec3b8";
+        art = `<rect x="116" y="96" width="68" height="52" rx="8" fill="#6b3e2b" stroke="#3b1f14" stroke-width="3"/>
+               <path d="M138 96 V148 M162 96 V148 M116 122 H184" stroke="#3b1f14" stroke-width="2.5"/>`;
+      }
+      // 8. HIERBAS, TÉ Y YERBA
+      else if (prod.cat === "Hierbas y té" || n.includes("yerba") || n.includes("té") || n.includes("matero")) {
+        bg1 = "#e4ede1"; bg2 = "#c8d9c2";
+        art = `<path d="M120 152 C128 114, 154 90, 188 82 C182 118, 158 144, 120 152 Z" fill="#789e6b" stroke="#385430" stroke-width="3" stroke-linejoin="round"/>
+               <path d="M120 152 C142 130, 164 110, 188 82" stroke="#385430" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+      }
+      // 9. SEMILLAS
+      else if (prod.cat === "Semillas") {
+        bg1 = "#ece7dc"; bg2 = "#d8cfbe";
+        art = `<ellipse cx="132" cy="110" rx="8" ry="13" transform="rotate(-20 132 110)" fill="#8f836c" stroke="#4f4738" stroke-width="2.5"/>
+               <ellipse cx="166" cy="108" rx="8" ry="13" transform="rotate(25 166 108)" fill="#b8aa90" stroke="#4f4738" stroke-width="2.5"/>
+               <ellipse cx="148" cy="134" rx="8" ry="13" transform="rotate(10 148 134)" fill="#6b614f" stroke="#4f4738" stroke-width="2.5"/>
+               <ellipse cx="126" cy="138" rx="7" ry="11" transform="rotate(30 126 138)" fill="#a3967d" stroke="#4f4738" stroke-width="2"/>
+               <ellipse cx="172" cy="136" rx="7" ry="11" transform="rotate(-25 172 136)" fill="#7d725e" stroke="#4f4738" stroke-width="2"/>`;
+      }
+      // 10. CONGELADOS
+      else if (prod.cat === "Congelados") {
+        bg1 = "#e3ecf2"; bg2 = "#c8d9e6";
+        art = `<circle cx="136" cy="128" r="18" fill="#8b5a7c" stroke="#3b566e" stroke-width="2.5"/>
+               <circle cx="164" cy="126" r="18" fill="#b85c6f" stroke="#3b566e" stroke-width="2.5"/>
+               <path d="M150 76 V100 M139 88 H161 M142 80 L158 96 M158 80 L142 96" stroke="#3b566e" stroke-width="2.5" stroke-linecap="round"/>`;
+      }
+      // 11. SUSHI
+      else if (prod.cat === "Sushi") {
+        bg1 = "#e6ebe4"; bg2 = "#cdd7ca";
+        art = `<ellipse cx="150" cy="124" rx="34" ry="26" fill="#2f4032"/>
+               <ellipse cx="150" cy="118" rx="28" ry="20" fill="#fffdf9"/>
+               <circle cx="150" cy="118" r="9" fill="#d97254"/>`;
+      }
+      // 12. CONDIMENTOS Y ESPECIAS
+      else if (prod.cat === "Condimentos y aceites") {
+        bg1 = "#f4e3d2"; bg2 = "#e5c6a6";
+        art = `<path d="M106 136 Q150 102 194 136 Z" fill="#c96832" stroke="#6e3414" stroke-width="3"/>
+               <path d="M100 136 H200 C194 156, 174 166, 150 166 C126 166, 106 156, 100 136 Z" fill="#e0c3a4" stroke="#6e3414" stroke-width="3"/>`;
+      }
+      // 13. MIXES / ACEITUNAS / OTROS
+      else {
+        bg1 = "#f0e3d0"; bg2 = "#dec5a4";
+        art = `<path d="M98 120 H202 C196 150, 176 164, 150 164 C124 164, 104 150, 98 120 Z" fill="#d9b489" stroke="#6b4c2e" stroke-width="3"/>
+               <circle cx="126" cy="112" r="12" fill="#b87a44" stroke="#6b4c2e" stroke-width="2.5"/>
+               <circle cx="150" cy="108" r="14" fill="#8f5d38" stroke="#6b4c2e" stroke-width="2.5"/>
+               <circle cx="174" cy="113" r="11" fill="#d49b54" stroke="#6b4c2e" stroke-width="2.5"/>`;
+      }
 
       return `
         <svg viewBox="0 0 300 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <linearGradient id="g-${cat.replace(/\s+/g,'')}" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${t.bg1}"/>
-              <stop offset="100%" stop-color="${t.bg2}"/>
+            <linearGradient id="g-${prod.id}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
             </linearGradient>
           </defs>
-          <rect width="300" height="225" fill="url(#g-${cat.replace(/\s+/g,'')})"/>
-          <circle cx="150" cy="120" r="56" fill="rgba(255,255,255,0.45)"/>
-          ${t.art}
+          <rect width="300" height="225" fill="url(#g-${prod.id})"/>
+          <circle cx="150" cy="122" r="56" fill="rgba(255,255,255,0.48)"/>
+          ${art}
         </svg>
       `;
     }
@@ -881,7 +983,7 @@
         const current = p.v[idx];
         const media = p.img
           ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />`
-          : genericIllustration(p.cat);
+          : productIllustration(p);
 
         return `
           <article class="card">
